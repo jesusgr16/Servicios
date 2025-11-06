@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Servicios</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background-color: #1976d2;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      background-color: #1565c0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+    }
+
+    nav a:hover, nav a.active {
+      background-color: #0d47a1;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #1976d2;
+      color: white;
+      padding: 10px;
+    }
+
+    .servicio {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .servicio:last-child {
+      border-bottom: none;
+    }
+
+    form input, form select, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #0d47a1;
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      main {
+        margin: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📅 Agenda de Servicios</h1>
+    <p>Organiza tus citas y servicios fácilmente</p>
+  </header>
+
+  <nav>
+    <a href="#" class="active" onclick="mostrarSeccion('inicio')">Inicio</a>
+    <a href="#" onclick="mostrarSeccion('servicios')">Servicios</a>
+    <a href="#" onclick="mostrarSeccion('agenda')">Agenda</a>
+    <a href="#" onclick="mostrarSeccion('contacto')">Contacto</a>
+  </nav>
+
+  <main>
+    <!-- 🏠 INICIO -->
+    <section id="inicio" class="active">
+      <h2>Bienvenido</h2>
+      <p>En nuestra Agenda de Servicios podrás consultar información sobre nuestros servicios disponibles, horarios y cómo agendar una cita.</p>
+      <p>Selecciona una sección del menú para comenzar.</p>
+    </section>
+
+    <!-- 💇‍♂️ SERVICIOS -->
+    <section id="servicios">
+      <h2>Servicios Disponibles</h2>
+      <div class="servicio">
+        <h3>💈 Corte de Cabello</h3>
+        <p>Duración: 30 minutos</p>
+        <p>Precio: $150 MXN</p>
+      </div>
+      <div class="servicio">
+        <h3>💅 Manicure y Pedicure</h3>
+        <p>Duración: 1 hora</p>
+        <p>Precio: $250 MXN</p>
+      </div>
+      <div class="servicio">
+        <h3>💆 Masaje Relajante</h3>
+        <p>Duración: 45 minutos</p>
+        <p>Precio: $300 MXN</p>
+      </div>
+    </section>
+
+    <!-- 📘 AGENDA -->
+    <section id="agenda">
+      <h2>Agendar Cita</h2>
+      <form>
+        <label>Nombre completo:</label>
+        <input type="text" placeholder="Tu nombre" required>
+
+        <label>Servicio:</label>
+        <select required>
+          <option value="">Selecciona un servicio</option>
+          <option>Corte de Cabello</option>
+          <option>Manicure y Pedicure</option>
+          <option>Masaje Relajante</option>
+        </select>
+
+        <label>Fecha:</label>
+        <input type="date" required>
+
+        <label>Hora:</label>
+        <input type="time" required>
+
+        <label>Comentarios (opcional):</label>
+        <textarea rows="3" placeholder="Notas adicionales..."></textarea>
+
+        <button type="submit">Agendar</button>
+      </form>
+    </section>
+
+    <!-- ✉ CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>📍 Dirección: Calle Principal #123, Atlautla, Estado de México</p>
+      <p>📞 Teléfono: +52 55 1234 5678</p>
+      <p>📧 Correo: contacto@agendaservicios.com</p>
+      <p>🕐 Horario: Lunes a Sábado, 9:00 AM - 6:00 PM</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Agenda de Servicios - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function mostrarSeccion(id) {
+      const secciones = document.querySelectorAll("section");
+      secciones.forEach(sec => sec.classList.remove("active"));
+      const enlaces = document.querySelectorAll("nav a");
+      enlaces.forEach(a => a.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      event.target.classList.add("active");
+    }
+  </script>
+</body>
+</html>
